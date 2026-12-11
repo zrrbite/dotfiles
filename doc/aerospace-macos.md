@@ -40,7 +40,7 @@ Focus follows the mouse through AeroSpace itself (see below); until
 
 | Key | Action |
 |---|---|
-| `alt` + `h/j/k/l` | Focus left / down / up / right |
+| `ctrl-alt` + `h/j/k/l` | Focus left / down / up / right |
 | `ctrl-alt-shift` + `h/j/k/l` | Move the focused window in that direction |
 | `ctrl-alt-tab` | Cycle to the next window in the workspace |
 | `ctrl-alt-shift-tab` | Cycle to the previous window |
@@ -58,7 +58,7 @@ that.
 
 | Key | Action |
 |---|---|
-| `alt` + `1`–`9` | Switch to workspace N |
+| `ctrl-alt` + `1`–`9` | Switch to workspace N |
 | `ctrl-alt-shift` + `1`–`9` | Move window to workspace N **and follow it** |
 | `ctrl-alt-s` / `ctrl-alt-a` | Next / previous workspace |
 | `ctrl-alt-d` | Back and forth between the last two |
