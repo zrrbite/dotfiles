@@ -230,7 +230,11 @@ stow list.
   opacity, Nord palette, keybindings) and adds ligatures, the Kitty image
   protocol and a native window
 - **karabiner**: Caps Lock is Escape when tapped, Control when held
-  (Karabiner-Elements). Stowed as the whole `~/.config/karabiner` folder,
+  (Karabiner-Elements). Caps Lock + 1–9 sends `ctrl-alt-N` (AeroSpace's
+  workspace keys; Shift passes through, so with Shift it moves the window),
+  gated on a `caps_lock_held` variable so the real Control key + a number
+  is untouched. JSON has no comments: rule descriptions carry the why.
+  Stowed as the whole `~/.config/karabiner` folder,
   deliberately folded: Karabiner replaces `karabiner.json` when it saves, which
   would break a link to the file. So the installer must not pre-create that
   folder, and Karabiner's own saves show up in `git status`

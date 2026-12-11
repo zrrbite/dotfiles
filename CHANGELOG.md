@@ -25,6 +25,36 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-11: Caps Lock + a number switches workspace
+
+### On other machines
+- **Do first, on the Mac where this was set up by hand (2026-12-11):** that
+  change was never committed. Run `git status` in the dotfiles repo there; if
+  `karabiner/.config/karabiner/karabiner.json` shows as modified, run
+  `git restore karabiner/.config/karabiner/karabiner.json` before `git pull`,
+  or the pull refuses to start. The repo's version does the same job.
+- **Mac:** `git pull`, and nothing else: `~/.config/karabiner` links into the
+  repo and Karabiner reloads the file when it changes. Check with Caps Lock +
+  2, then Caps Lock + Shift + 1 (the window moves to workspace 1).
+- **Linux, Windows:** nothing; Karabiner is macOS only.
+
+### What changed
+- **`karabiner` package:** a second rule turns Caps Lock + 1–9 into
+  Control+Option+1–9, AeroSpace's workspace keys. Shift passes through, so
+  Caps Lock + Shift + 1–9 is `ctrl-alt-shift-N`: move the window there and
+  follow it. Control+Option+number was a three-key chord; this is two.
+- Holding Caps Lock now also sets a `caps_lock_held` variable, which the new
+  rule checks, so the real Control key + a number still types Control +
+  number. Tapping Caps Lock is still Escape, and holding it is still Control.
+- AeroSpace's config is unchanged, and `ctrl-alt-1`–`9` work as before.
+- Docs: README, CLAUDE.md, `doc/aerospace-macos.md` (whose tables also still
+  said plain `alt` for focus and workspaces; fixed separately).
+
+### What the repo can't do
+- Karabiner must be running with its driver allowed (see 2026-10-08).
+
+---
+
 ## 2026-10-29: a beamer-decks skill, and Tectonic on macOS
 
 ### On other machines

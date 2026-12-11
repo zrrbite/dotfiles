@@ -102,11 +102,15 @@ Installs via Homebrew:
 - AeroSpace tiling WM, with keybinds matching GlazeWM and Hyprland, and focus following the mouse
 - sketchybar status bar sharing waybar's Nord colours — see [doc/status-bar-theming.md](doc/status-bar-theming.md)
 - JankyBorders for the active-window glow
-- Karabiner-Elements: Caps Lock is Escape when tapped, Control when held
+- Karabiner-Elements: Caps Lock is Escape when tapped, Control when held,
+  and Caps Lock + a number switches workspace
 - pam-reattach, for Touch ID on `sudo` inside tmux
 
 **Caps Lock.** Tapped alone it's Escape (nvim), held it's Control (tmux's
-`Ctrl+a`, AeroSpace's `ctrl-alt`). The rule is
+`Ctrl+a`, AeroSpace's `ctrl-alt`). Held with a number it's the workspace
+key: Caps Lock + 1–9 goes to that workspace, and with Shift it moves the
+window there. Karabiner sends AeroSpace's `ctrl-alt-N` for it; the real
+Control key + a number is left alone. The rules are in
 `karabiner/.config/karabiner/karabiner.json`; the whole `~/.config/karabiner`
 folder links to the repo, because Karabiner replaces the file when it saves.
 So a change made in Karabiner's settings shows up in `git status`: commit it

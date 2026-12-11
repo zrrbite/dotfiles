@@ -612,7 +612,7 @@ echo "  - starship prompt, ghostty terminal (ctrl-alt-enter)"
 echo "  - AeroSpace tiling WM (ctrl-alt-hjkl focus, ctrl-alt-1-9 workspaces, focus follows mouse)"
 echo "  - sketchybar status bar (Nord theme, workspace indicators)"
 echo "  - JankyBorders (active window glow, Nord blue)"
-echo "  - Karabiner-Elements (Caps Lock: Escape tapped, Control held)"
+echo "  - Karabiner-Elements (Caps Lock: Escape tapped, Control held, + 1-9 workspaces)"
 echo "  - Touch ID for sudo, also inside tmux"
 echo ""
 if [ "$WITH_DESKTOP" = true ]; then

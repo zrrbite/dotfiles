@@ -60,6 +60,8 @@ that.
 |---|---|
 | `ctrl-alt` + `1`–`9` | Switch to workspace N |
 | `ctrl-alt-shift` + `1`–`9` | Move window to workspace N **and follow it** |
+| Caps Lock + `1`–`9` | The same as `ctrl-alt` + `1`–`9`: Karabiner sends it |
+| Caps Lock + `shift` + `1`–`9` | The same as `ctrl-alt-shift` + `1`–`9` |
 | `ctrl-alt-s` / `ctrl-alt-a` | Next / previous workspace |
 | `ctrl-alt-d` | Back and forth between the last two |
 | `ctrl-alt-shift-a` / `ctrl-alt-shift-f` | Move the whole workspace to the previous / next monitor |
