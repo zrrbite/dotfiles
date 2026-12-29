@@ -189,5 +189,15 @@ sketchybar --add item cpu right \
         background.color="$(tint $NORD14)" \
         script="$PLUGIN_DIR/cpu.sh"
 
+# -- Proofing box temperature (right) --
+# Colours are set by the plugin: orange / blue when cold / red when warm / grey
+# without a reading. Hidden on a Mac without the thermometer. A click opens the
+# monitor's page, with the graph and the ambient temperature.
+sketchybar --add item proofing_box right \
+    --set proofing_box \
+        update_freq=10 \
+        script="$PLUGIN_DIR/proofing_box.sh" \
+        click_script="open http://localhost:8790"
+
 # Force initial update
 sketchybar --update

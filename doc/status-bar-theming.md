@@ -30,6 +30,7 @@ same on both bars:
 | network | nord9 blue | `#81a1c1` | disconnected → nord11 red `#bf616a` |
 | volume | nord13 yellow | `#ebcb8b` | muted → nord3 grey `#4c566a`, light text (sketchybar: 40% grey wash, since 20% vanishes) |
 | battery | nord14 green | `#a3be8c` | charging → nord13 yellow; <20% → nord11 red |
+| proofing_box | nord12 orange | `#d08770` | sketchybar only. too cold → nord9 blue; too warm or fault → nord11 red; no reading → the muted grey wash |
 | clock | nord10 indigo | `#5e81ac` | sketchybar: indigo tint, nord8 cyan text, because indigo text is too dark to read |
 
 Left side is unfilled: the focused workspace gets a nord10 indigo pill, and the
