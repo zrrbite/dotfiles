@@ -25,6 +25,18 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: a guide to big Arch upgrades
+
+### On other machines
+- **All:** nothing. On Arch, read it before upgrading a machine that is far
+  behind or short of space on `/`.
+
+### What changed
+- Docs: `doc/arch-upgrades.md`, on moving pacman's downloads to `/home` and
+  what to check around the reboot.
+
+---
+
 ## 2026-12-30: `t` works in bash
 
 ### On other machines
