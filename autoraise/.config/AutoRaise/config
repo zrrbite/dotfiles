@@ -1,0 +1,28 @@
+# AutoRaise -- focus follows mouse for macOS, the way Hyprland does it on Linux.
+# AeroSpace has its own since 0.21, used here from 2026-10-12 to 2026-12-30.
+# It came back to AutoRaise because AeroSpace's closes popups: it focuses the
+# managed window underneath one, and the popup closes as its app loses focus
+# (https://github.com/nikitabobko/AeroSpace/discussions/2328). AutoRaise
+# focuses the window that is actually under the mouse.
+# Docs: https://github.com/sbmpost/AutoRaise
+
+# How often the cursor position is polled, in milliseconds. 50 is the default;
+# 20 is the minimum. Lower means more responsive and more CPU.
+pollMillis=50
+
+# Raise delay in units of pollMillis, so 1 = 50ms. Windows rarely overlap in a
+# tiling layout, so this mostly affects floating windows.
+delay=1
+
+# Focus while the cursor is still moving, the way Hyprland does. The default
+# (true) waits for the mouse to stop, which feels like focus lagging behind.
+requireMouseStop=false
+
+# AeroSpace moves focus with its own keybinds rather than command-tab.
+altTaskSwitcher=true
+
+# Hold control to suspend focus-follows-mouse temporarily.
+disableKey=control
+
+# warpX / warpY are deliberately unset. AeroSpace already warps the cursor to
+# the focused window via on-focus-changed; a second warp would fight it.

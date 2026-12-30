@@ -29,10 +29,9 @@ Three processes, started two ways:
 | AeroSpace | Tiles windows, owns the keybinds | `start-at-login = true` |
 | sketchybar | Status bar | AeroSpace `after-startup-command` |
 | borders | 5pt rounded border: cyan on the active window, grey on the rest | AeroSpace `after-startup-command` |
+| AutoRaise | Focus follows the mouse (see below) | launchd service (`brew services`) |
 
-Focus follows the mouse through AeroSpace itself (see below); until
-2026-10-12 a fourth process, AutoRaise, did that. See
-[status-bar-theming.md](status-bar-theming.md) for the bar itself.
+See [status-bar-theming.md](status-bar-theming.md) for the bar itself.
 
 ## Keybindings
 
@@ -204,11 +203,24 @@ to leave nested containers behind.
 
 ## Focus follows mouse
 
-AeroSpace does it itself: `focus-follows-mouse.enabled = true` (added in
-0.21). Until 2026-10-12 a separate app, AutoRaise, did it; it was dropped
-once the built-in one felt the same, which removed a service, a config file
-and an Accessibility re-grant on every upgrade. What was lost: holding
-Control no longer pauses it, and there's no delay to tune.
+AutoRaise does it (`autoraise/.config/AutoRaise/config`), as a launchd
+service. Hold Control to pause it.
+
+AeroSpace has its own since 0.21, `focus-follows-mouse.enabled`, and it did
+the job from 2026-10-12 to 2026-12-30. It's off again because it closes
+popups. When the mouse enters a popup (a browser extension's, a menu-bar
+app's panel), it focuses the managed window underneath, and the popup closes
+as its app loses focus. Its only option is `enabled`, so no app can be
+excluded, and `on-window-detected` can't float a popup it never sees. Reported
+as [discussion #2328](https://github.com/nikitabobko/AeroSpace/discussions/2328),
+unanswered as of 0.22. AutoRaise focuses the window actually under the mouse.
+Keep AeroSpace's off while AutoRaise runs: two of them fight over focus.
+
+The price of AutoRaise is a service, a config file and an Accessibility
+grant again after every upgrade (macOS ties it to the binary).
+`scripts/update.sh` restarts AutoRaise after upgrading it and says so;
+`scripts/macos-permissions.sh --check` reads AutoRaise's log to tell whether
+the grant works.
 
 Next to it, `aerospace.toml` contains:
 
@@ -218,8 +230,8 @@ on-focus-changed = ['move-mouse window-lazy-center']
 
 That is the **opposite** direction — mouse follows focus — and it must stay.
 It warps the cursor onto whatever window you focus by keyboard. Without it the
-cursor would still be sitting over the *previous* window, and
-focus-follows-mouse would immediately take focus straight back.
+cursor would still be sitting over the *previous* window, and AutoRaise would
+immediately take focus straight back.
 
 ## Gaps
 

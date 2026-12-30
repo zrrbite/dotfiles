@@ -210,13 +210,18 @@ stow list.
   (sketchybar-app-font, map vendored as `plugins/icon_map.sh`) and hide when empty
   (auto-launched by AeroSpace).
   Shares waybar's colour contract — see `doc/status-bar-theming.md`
-- **Focus follows mouse** is AeroSpace's own, `focus-follows-mouse.enabled = true`
-  in `aerospace.toml` (0.21+). It replaced AutoRaise on 2026-10-12; don't bring
-  AutoRaise back alongside it, two of them fight over focus (`verify.sh`
-  warns if one still runs). `on-focus-changed = ['move-mouse window-lazy-center']`
-  is the *opposite* direction (mouse follows focus) and must stay: it keeps
-  the cursor on the keyboard-focused window so focus-follows-mouse doesn't
-  take focus straight back.
+- **autoraise**: focus follows mouse (`~/.config/AutoRaise/config`), a launchd
+  service (`brew services start dimentium/autoraise/autoraise`). AeroSpace's
+  own `focus-follows-mouse` replaced it from 2026-10-12 to 2026-12-30, and was
+  dropped because it closes popups: it focuses the managed window underneath
+  one ([discussion #2328](https://github.com/nikitabobko/AeroSpace/discussions/2328)).
+  Keep `focus-follows-mouse.enabled = false` while AutoRaise runs; two of them
+  fight over focus (`verify.sh` fails on that). Every AutoRaise upgrade needs
+  Accessibility granted again (`update.sh` says so; `macos-permissions.sh`
+  checks it through AutoRaise's log).
+  `on-focus-changed = ['move-mouse window-lazy-center']` is the *opposite*
+  direction (mouse follows focus) and must stay: it keeps the cursor on the
+  keyboard-focused window so AutoRaise doesn't take focus straight back.
 - **yazi**: Terminal file manager (Finder replacement), macOS and Arch. `y` in
   zsh launches it and leaves the shell where you quit. No theme file: the
   default theme uses ANSI colours, which the terminals map to Nord. Config keys

@@ -72,7 +72,7 @@ settings, no smart quotes or autocorrect) are `scripts/macos-defaults.sh
 [--dry-run | --check | --undo]`; `verify.sh` warns when one differs.
 
 Needs Command Line Tools first (`xcode-select --install`). Afterwards, grant
-Accessibility to AeroSpace, and allow Karabiner-Elements' driver
+Accessibility to AeroSpace and AutoRaise, and allow Karabiner-Elements' driver
 and Input Monitoring when it asks. The script ends by running
 `scripts/verify.sh`, and exits non-zero if anything failed.
 
@@ -99,9 +99,10 @@ Installs via Homebrew:
 - All CLI tools from WSL setup
 - Ghostty (`ctrl-alt-enter`), Nord
 - Platform-specific tools (lldb instead of gdb)
-- AeroSpace tiling WM, with keybinds matching GlazeWM and Hyprland, and focus following the mouse
+- AeroSpace tiling WM, with keybinds matching GlazeWM and Hyprland
 - sketchybar status bar sharing waybar's Nord colours — see [doc/status-bar-theming.md](doc/status-bar-theming.md)
 - JankyBorders for the active-window glow
+- AutoRaise for focus-follows-mouse
 - Karabiner-Elements: Caps Lock is Escape when tapped, Control when held,
   and Caps Lock + a number switches workspace
 - pam-reattach, for Touch ID on `sudo` inside tmux
@@ -122,16 +123,32 @@ use the 🌐 key now.
 too. The installer runs it (it asks for the password once); `--undo` removes
 it. Run `--undo` before uninstalling pam-reattach.
 
-**Focus follows mouse,** as Hyprland does on Linux, comes from AeroSpace
-itself: `focus-follows-mouse.enabled = true` in `aerospace.toml` (AeroSpace
-0.21+). Until 2026-10-12 a separate app, AutoRaise, did this; AeroSpace's own
-is one setting, needs no service and no permission of its own. It has no
-options: no delay to tune, and holding Control doesn't pause it.
+**Focus follows mouse,** as Hyprland does on Linux, comes from AutoRaise,
+configured in `autoraise/.config/AutoRaise/config`. It runs as a launchd
+service, so it starts at login and survives restarting AeroSpace:
 
-`on-focus-changed = ['move-mouse window-lazy-center']`, next to it, is the
-**opposite** direction (mouse follows focus) and must stay. It puts the cursor
-on a window you focus by keyboard; without it the cursor would still be over
-the previous window, and focus-follows-mouse would take focus straight back.
+```bash
+brew services start dimentium/autoraise/autoraise   # start now + at login
+brew services stop dimentium/autoraise/autoraise    # stop
+brew services list | grep autoraise                 # check status
+```
+
+Hold Control to pause it. AeroSpace's own `focus-follows-mouse` (0.21+) did
+the job from 2026-10-12 to 2026-12-30, and is off again because it closes
+popups (browser extension popups, menu-bar panels): it focuses the window
+underneath one, and the popup closes as its app loses focus. Keep it off
+while AutoRaise runs; two of them fight over focus.
+
+AutoRaise needs Accessibility: **System Settings → Privacy & Security →
+Accessibility**. macOS ties that to the binary, so after every AutoRaise
+upgrade remove it there and add it again, then restart the service.
+`scripts/update.sh` reminds you, and `scripts/macos-permissions.sh --check`
+tells from AutoRaise's log whether it works.
+
+`on-focus-changed = ['move-mouse window-lazy-center']`, in `aerospace.toml`,
+is the **opposite** direction (mouse follows focus) and must stay. It puts the
+cursor on a window you focus by keyboard; without it the cursor would still be
+over the previous window, and AutoRaise would take focus straight back.
 
 ## Updating Your Config
 

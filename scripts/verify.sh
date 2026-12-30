@@ -299,13 +299,20 @@ if [ "$OS" = darwin ] && [ $# -eq 0 ]; then
             pass "AeroSpace keybindings are ctrl-alt"
         fi
     fi
-    # AeroSpace's own focus-follows-mouse replaced AutoRaise on 2026-10-12. A
-    # Mac set up before then may still run AutoRaise, and two of them fight
-    # over which window has focus.
+    # Focus follows mouse is AutoRaise's (again since 2026-12-30: AeroSpace's
+    # own closes popups, aerospace.toml says why). FAIL, not WARN: the
+    # installer starts the service itself, so not running is a real failure.
     if pgrep -f 'autoraise/bin/AutoRaise' >/dev/null 2>&1; then
-        warn "AutoRaise still runs next to AeroSpace's own focus-follows-mouse: brew services stop dimentium/autoraise/autoraise && brew uninstall autoraise"
+        pass "AutoRaise is running (focus follows mouse)"
     else
-        pass "no AutoRaise (AeroSpace does focus-follows-mouse itself)"
+        fail "AutoRaise isn't running: brew services start dimentium/autoraise/autoraise (install it first if needed: brew install dimentium/autoraise/autoraise)"
+    fi
+    # Two of them fight over which window has focus. The file is what
+    # AeroSpace loads at its next reload or restart; a Mac that pulled
+    # without reloading still runs the old setting until then.
+    if grep -qE '^[[:space:]]*focus-follows-mouse\.enabled[[:space:]]*=[[:space:]]*true' \
+        "$HOME/.config/aerospace/aerospace.toml" 2>/dev/null; then
+        fail "AeroSpace's own focus-follows-mouse is on next to AutoRaise, and it closes popups: set focus-follows-mouse.enabled = false, then aerospace reload-config"
     fi
     # What the 2026-10-12 removals leave on a Mac synced from before them.
     # Re-stowing doesn't remove a link for a package that's off the list.
@@ -318,15 +325,7 @@ if [ "$OS" = darwin ] && [ $# -eq 0 ]; then
         warn "Alacritty is still installed: brew uninstall --cask alacritty, once you work in Ghostty"
         leftovers=$((leftovers + 1))
     fi
-    if [ -L "$HOME/.config/AutoRaise" ]; then
-        warn "AutoRaise's config link is left over: rm ~/.config/AutoRaise (removes only the link)"
-        leftovers=$((leftovers + 1))
-    fi
-    if [ -d "$(brew --prefix 2>/dev/null)/Cellar/autoraise" ]; then
-        warn "AutoRaise is still installed: brew uninstall autoraise && brew untap dimentium/autoraise"
-        leftovers=$((leftovers + 1))
-    fi
-    [ "$leftovers" = 0 ] && pass "no leftovers of AutoRaise or Alacritty"
+    [ "$leftovers" = 0 ] && pass "no leftovers of Alacritty"
     # WARN, not FAIL: the installer applies these only with --with-desktop.
     if differ="$("$DOTFILES_DIR/scripts/macos-defaults.sh" --check)"; then
         pass "macOS settings match scripts/macos-defaults.sh"

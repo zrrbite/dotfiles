@@ -27,15 +27,21 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 # resize mode is on (sketchybar/.config/sketchybar/plugins/mode.sh).
 on-mode-changed = ['exec-and-forget sketchybar --trigger aerospace_mode_change']
 
-# Focus follows the mouse, as on Hyprland. AeroSpace's own (0.21+); it
-# replaced AutoRaise on 2026-10-12. Unlike AutoRaise, holding Control doesn't
-# pause it.
-focus-follows-mouse.enabled = true
+# Focus follows the mouse, as on Hyprland, comes from AutoRaise
+# (autoraise/.config/AutoRaise/config), not from AeroSpace. AeroSpace's own
+# (0.21+) did it from 2026-10-12 to 2026-12-30, but it closes popups: it
+# focuses the managed window underneath one, and the popup closes as its app
+# loses focus (https://github.com/nikitabobko/AeroSpace/discussions/2328).
+# Keep this false while AutoRaise runs; two of them fight over focus.
+# AutoRaise runs as a launchd service rather than from after-startup-command,
+# so it survives restarting AeroSpace and starts at login on its own:
+#   brew services start dimentium/autoraise/autoraise
+focus-follows-mouse.enabled = false
 
 # Mouse follows focus: warp the cursor to a window when focus moves to it by
-# keyboard. The opposite direction from the setting above, and it must stay:
-# without it the cursor would still be over the previous window, and
-# focus-follows-mouse would take focus straight back.
+# keyboard. The opposite direction from focus-follows-mouse, and it must stay:
+# without it the cursor would still be over the previous window, and AutoRaise
+# would take focus straight back.
 on-focus-changed = ['move-mouse window-lazy-center']
 
 # Normalizations

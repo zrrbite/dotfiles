@@ -75,7 +75,7 @@ and Raspberry Pi.
 | AeroSpace / Hyprland / GlazeWM | Tiling window manager, same `hjkl` keys (⌃⌥ / Super / Alt) | AeroSpace | Hyprland | – | GlazeWM |
 | sketchybar / waybar / zebar | Status bar (Nord) | sketchybar | waybar | – | zebar |
 | JankyBorders | Window borders | ✓ | – | – | – |
-| Focus follows mouse | AeroSpace's own on macOS (AutoRaise until 2026-10-12) | (AeroSpace) | (Hyprland) | – | – |
+| AutoRaise | Focus follows mouse on macOS (AeroSpace's own 2026-10-12 to 2026-12-30; it closes popups) | ✓ | (Hyprland) | – | – |
 | Raycast / rofi + cliphist | Launcher, clipboard history (`⌃⌥⇧V` / `Super+Shift+V`); Raycast runs `scripts/raycast/` | Raycast | rofi | – | – |
 | mako, hyprlock, hypridle, wlogout | Notifications, lock screen, idle, logout menu | – | ✓ | – | – |
 | grim, slurp, satty, wf-recorder | Screenshots and recording | – | ✓ | – | – |

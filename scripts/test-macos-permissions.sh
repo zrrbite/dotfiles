@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Tests for scripts/macos-permissions.sh. Fake commands go in front of PATH
-# (aerospace, systemextensionsctl, bioutil, pgrep, open, sleep) and a fake
-# /Applications stands in for the real one, so this runs the same on any Mac,
+# (aerospace, systemextensionsctl, bioutil, pgrep, open, sleep), a fake
+# /Applications and a fake AutoRaise stand in for the real ones, so this runs the same on any Mac,
 # opens nothing and grants nothing. The interactive walk insists on a
 # terminal; PERMISSIONS_TTY=1 lets these tests type into it through a pipe.
 #
@@ -55,6 +55,7 @@ cat > "$TMP/bin/pgrep" <<'EOF'
 name="${*: -1}"
 case "$name" in
     Karabiner-Core-Service) [ "${FAKE_CORE:-running}" = running ] && echo 4242 ;;
+    */AutoRaise) [ "${FAKE_AUTORAISE:-running}" = running ] && echo 4343 ;;
     ghostty)
         n="$(cat "$FAKE_STATE/ghostty")"
         [ "$n" -gt 0 ] || exit 1
@@ -73,10 +74,13 @@ for app in AeroSpace Karabiner-Elements OrbStack Raycast Ghostty; do
     mkdir -p "$TMP/Applications/$app.app"
 done
 ln -s "$TMP/Applications/OrbStack.app/Contents/MacOS/xbin/docker" "$TMP/docker-orbstack"
+mkdir -p "$TMP/autoraise/bin" && printf '#!/usr/bin/env bash\n' > "$TMP/autoraise/bin/AutoRaise" && chmod +x "$TMP/autoraise/bin/AutoRaise"
 ln -s "/Applications/Docker.app/Contents/Resources/bin/docker" "$TMP/docker-desktop"
 
 export PATH="$TMP/bin:$PATH"
 export PERMISSIONS_APPS="$TMP/Applications"
+export PERMISSIONS_AUTORAISE="$TMP/autoraise/bin/AutoRaise"
+export PERMISSIONS_AUTORAISE_LOG="$TMP/AutoRaise.log"
 export FAKE_STATE="$TMP/state"
 
 # A finished Mac: every check passes. Each test starts from here.
@@ -84,8 +88,10 @@ reset() {
     rm -rf "$FAKE_STATE" && mkdir -p "$FAKE_STATE"
     echo 1 > "$FAKE_STATE/ghostty"
     : > "$FAKE_STATE/opened"
+    # An earlier AutoRaise without the grant: only the running one (4343) counts.
+    echo "2026-10-12 17:10:18.122 AutoRaise[85492:45062585] Accessibility permission is not working, AutoRaise can not do anything." > "$PERMISSIONS_AUTORAISE_LOG"
     export PERMISSIONS_DOCKER_LINK="$TMP/docker-orbstack"
-    unset FAKE_AERO FAKE_WINDOWS FAKE_DRIVER FAKE_CORE FAKE_FINGERS FAKE_REFUSED FAKE_ENTER_KEY
+    unset FAKE_AERO FAKE_WINDOWS FAKE_AUTORAISE FAKE_DRIVER FAKE_CORE FAKE_FINGERS FAKE_REFUSED FAKE_ENTER_KEY
 }
 
 # The interactive walk, fed $1 as keyboard input.
@@ -100,13 +106,13 @@ opened() { grep -q -- "$1" "$FAKE_STATE/opened"; }
 # -- --list ------------------------------------------------------------------
 reset
 out="$("$SCRIPT" --list)"
-if [ "$(printf '%s\n' "$out" | grep -c '^[0-9]\. ')" = 7 ]; then ok "--list: seven steps"; else bad "--list: seven steps, got: $out"; fi
+if [ "$(printf '%s\n' "$out" | grep -c '^[0-9]\. ')" = 8 ]; then ok "--list: eight steps"; else bad "--list: eight steps, got: $out"; fi
 
 # -- --check -----------------------------------------------------------------
 reset
 out="$("$SCRIPT" --check)"; rc=$?
 [ "$rc" = 0 ] && ok "--check, all done: exit 0" || bad "--check, all done: exit $rc"
-[ "$(printf '%s\n' "$out" | grep -c '^ok: ')" = 4 ] && ok "--check, all done: four ok" || bad "--check, all done: four ok, got: $out"
+[ "$(printf '%s\n' "$out" | grep -c '^ok: ')" = 5 ] && ok "--check, all done: five ok" || bad "--check, all done: five ok, got: $out"
 [ "$(printf '%s\n' "$out" | grep -c '^by hand: ')" = 3 ] && ok "--check, all done: three by hand" || bad "--check, all done: three by hand, got: $out"
 [ -s "$FAKE_STATE/opened" ] && bad "--check opened something" || ok "--check opens nothing"
 
@@ -120,6 +126,12 @@ check_missing() { # name, expected text in the missing line
 }
 reset; export FAKE_AERO=stopped;  check_missing "AeroSpace not running" "AeroSpace isn't running"
 reset; export FAKE_WINDOWS=0;     check_missing "AeroSpace sees no windows" "no Accessibility"
+reset; export FAKE_AUTORAISE=stopped; check_missing "AutoRaise not running" "brew services start dimentium/autoraise/autoraise"
+reset; echo "2026-12-30 12:02:08.356 AutoRaise[4343:150594944] Accessibility permission is not working, AutoRaise can not do anything." >> "$PERMISSIONS_AUTORAISE_LOG"
+check_missing "AutoRaise has no Accessibility" "no working Accessibility"
+reset; export PERMISSIONS_AUTORAISE="$TMP/no-such-AutoRaise"; check_missing "AutoRaise not installed" "brew install dimentium/autoraise/autoraise"
+export PERMISSIONS_AUTORAISE="$TMP/autoraise/bin/AutoRaise"
+export PERMISSIONS_AUTORAISE_LOG="$TMP/AutoRaise.log"
 reset; export FAKE_DRIVER=off;    check_missing "Karabiner's driver off" "driver"
 reset; export FAKE_CORE=stopped;  check_missing "Karabiner not running" "Karabiner-Elements isn't running"
 reset; export FAKE_FINGERS=0;     check_missing "no fingerprint" "fingerprint"
@@ -137,8 +149,8 @@ else
 fi
 
 # -- The walk ----------------------------------------------------------------
-# Order: aerospace, karabiner_driver, karabiner_input (by hand), touchid,
-# orbstack, raycast (by hand), ghostty (by hand).
+# Order: aerospace, autoraise, karabiner_driver, karabiner_input (by hand),
+# touchid, orbstack, raycast (by hand), ghostty (by hand).
 
 reset
 walk 'd\nd\nd\n'

@@ -25,6 +25,8 @@ DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 # the tests type into the walk through a pipe.
 APPS="${PERMISSIONS_APPS:-/Applications}"
 DOCKER_LINK="${PERMISSIONS_DOCKER_LINK:-/usr/local/bin/docker}"
+AUTORAISE="${PERMISSIONS_AUTORAISE:-$(brew --prefix 2>/dev/null || echo /opt/homebrew)/opt/autoraise/bin/AutoRaise}"
+AUTORAISE_LOG="${PERMISSIONS_AUTORAISE_LOG:-$HOME/Library/Logs/AutoRaise.log}"  # the formula's service writes it
 
 SETTINGS="x-apple.systempreferences:com.apple"
 PANE_ACCESSIBILITY="$SETTINGS.preference.security?Privacy_Accessibility"
@@ -34,7 +36,7 @@ PANE_EXTENSIONS="$SETTINGS.LoginItems-Settings.extension"
 PANE_TOUCHID="$SETTINGS.Touch-ID-Settings.extension"
 
 # In the order they're needed: AeroSpace first, since the Ghostty step uses it.
-STEPS=(aerospace karabiner_driver karabiner_input touchid orbstack raycast ghostty)
+STEPS=(aerospace autoraise karabiner_driver karabiner_input touchid orbstack raycast ghostty)
 
 # Each step is five functions: title_, why_, how_ (what to do), open_ (opens
 # the page or app) and check_, which returns 0 done, 1 missing or 2 "only you
@@ -44,7 +46,7 @@ STEPS=(aerospace karabiner_driver karabiner_input touchid orbstack raycast ghost
 installed() { [ -d "$APPS/$1.app" ]; }
 
 title_aerospace() { echo "AeroSpace: Accessibility"; }
-why_aerospace()   { echo "tiling, the ⌃⌥ keys and focus-follows-mouse"; }
+why_aerospace()   { echo "tiling and the ⌃⌥ keys"; }
 how_aerospace()   { echo "Starting AeroSpace makes macOS ask. Or turn AeroSpace on in System Settings > Privacy & Security > Accessibility."; }
 open_aerospace()  { open -a AeroSpace; open "$PANE_ACCESSIBILITY"; }
 check_aerospace() {
@@ -55,6 +57,27 @@ check_aerospace() {
     local n
     n="$(aerospace list-windows --all --count 2>/dev/null)"
     [ "${n:-0}" -gt 0 ] 2>/dev/null || { echo "AeroSpace sees no windows: it has no Accessibility (or no window is open)"; return 1; }
+}
+
+# macOS ties the grant to the binary, so every upgrade needs it again
+# (update.sh says so). AutoRaise keeps running without it, doing nothing, but
+# logs a line as it starts; it only checks then, hence the restart.
+title_autoraise() { echo "AutoRaise: Accessibility"; }
+why_autoraise()   { echo "focus follows the mouse, as on Hyprland"; }
+how_autoraise()   {
+    echo "System Settings > Privacy & Security > Accessibility: remove AutoRaise if it's listed (-), then press + and add"
+    echo "$AUTORAISE (Cmd+Shift+G to type the path). Then restart it: brew services restart dimentium/autoraise/autoraise"
+}
+open_autoraise()  { open "$PANE_ACCESSIBILITY"; }
+check_autoraise() {
+    [ -x "$AUTORAISE" ] || { echo "AutoRaise isn't installed: brew install dimentium/autoraise/autoraise"; return 1; }
+    local pid
+    pid="$(pgrep -f 'autoraise/bin/AutoRaise' | head -1)"
+    [ -n "$pid" ] || { echo "AutoRaise isn't running: brew services start dimentium/autoraise/autoraise"; return 1; }
+    if grep -q "AutoRaise\[$pid:.*Accessibility permission is not working" "$AUTORAISE_LOG" 2>/dev/null; then
+        echo "AutoRaise has no working Accessibility, so focus doesn't follow the mouse (its log says so); after granting it, brew services restart dimentium/autoraise/autoraise"
+        return 1
+    fi
 }
 
 title_karabiner_driver() { echo "Karabiner-Elements: its driver"; }

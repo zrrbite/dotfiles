@@ -24,7 +24,8 @@
 #   6. lists every version that moved, flagging the tools whose config was
 #      checked against a version (doc/tools.md), says how to restart tmux if
 #      it moved (the running server keeps its old version; restarting it is
-#      yours to do), and ends with verify.sh
+#      yours to do), restarts AutoRaise if it moved and says to grant it
+#      Accessibility again, and ends with verify.sh
 #
 # Not upgraded on purpose: global npm packages (TypeScript stays on 6 for
 # nvim's ts_ls), the tmux plugins (pinned by tag in the installers).
@@ -97,6 +98,20 @@ tmux_note() {
     echo "    Ctrl+a Ctrl+s to save, then: tmux kill-server; t"
     echo "    continuum brings back the sessions, windows, folders and a few programs such as nvim;"
     echo "    the rest of what ran in the panes doesn't."
+}
+
+# macOS ties Accessibility to the exact binary, and Homebrew builds AutoRaise
+# anew on every upgrade: the grant still shows as on but no longer applies,
+# so focus-follows-mouse stops until it is granted again.
+autoraise_note() {
+    local line
+    line="$(printf '%s\n' "$1" | grep '^autoraise: ')" || return 0
+    brew services restart dimentium/autoraise/autoraise >/dev/null 2>&1 ||
+        note "AutoRaise didn't restart: brew services restart dimentium/autoraise/autoraise"
+    echo
+    note "AutoRaise was upgraded (${line#autoraise: }); grant it Accessibility again, or focus stops following the mouse:"
+    echo "    System Settings > Privacy & Security > Accessibility: remove AutoRaise (-), then"
+    echo "    add $(brew --prefix)/opt/autoraise/bin/AutoRaise (+, then Cmd+Shift+G to type the path)"
 }
 
 # nvim's and yazi's plugins: "upgrade" moves them and the lockfiles on;
@@ -209,6 +224,7 @@ main() {
         done
     fi
     tmux_note "$changed"
+    autoraise_note "$changed"
 
     local locks
     locks="$(git -C "$DOTFILES_DIR" status --short -- nvim/.config/nvim/lazy-lock.json yazi/.config/yazi/package.toml)"

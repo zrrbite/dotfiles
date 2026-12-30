@@ -46,6 +46,66 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: AutoRaise is back for focus-follows-mouse
+
+### On other machines
+- **Mac:** `git pull`, then:
+  1. `aerospace reload-config`. That turns AeroSpace's own focus-follows-mouse
+     off; the running AeroSpace keeps it on until then.
+  2. Install and start AutoRaise: re-run `./install_darwin.sh`, or by hand
+     (the trust line only where `brew trust --help` works):
+     ```bash
+     brew tap dimentium/autoraise && brew trust dimentium/autoraise
+     brew install dimentium/autoraise/autoraise
+     stow -t ~ autoraise
+     brew services start dimentium/autoraise/autoraise
+     ```
+     Stow before starting it, or AutoRaise comes up with its defaults.
+  3. Grant it Accessibility: System Settings → Privacy & Security →
+     Accessibility, `+`, `/opt/homebrew/opt/autoraise/bin/AutoRaise`
+     (Cmd+Shift+G to type the path), then
+     `brew services restart dimentium/autoraise/autoraise`.
+     `scripts/macos-permissions.sh` walks through it and checks it.
+  4. `scripts/verify.sh`. It fails while AutoRaise isn't running, or while
+     `aerospace.toml` still turns AeroSpace's own on.
+- **A Mac not synced since before 2026-10-12** still has AutoRaise: skip that
+  entry's AutoRaise removal, and do steps 1, 3 (only if AutoRaise was
+  upgraded) and 4.
+- **Linux, Windows:** nothing.
+
+### What changed
+- **AeroSpace's own focus-follows-mouse is off** (`focus-follows-mouse.enabled
+  = false`). It closes popups, such as browser extension popups and menu-bar
+  panels: it focuses the managed window underneath one, and the popup closes
+  as its app loses focus. Its only option is `enabled`, so no app can be
+  excluded. Reported upstream as
+  [discussion #2328](https://github.com/nikitabobko/AeroSpace/discussions/2328),
+  with no answer and no fix in 0.22. AutoRaise focuses the window actually
+  under the mouse.
+- **`autoraise` package back**, with the config it had until 2026-10-12 (50 ms
+  poll, focus while the mouse still moves, hold Control to pause), in
+  `scripts/packages.sh` for macOS. `install_darwin.sh` taps, trusts, installs
+  and starts it again, as before `e7356df`.
+- **`scripts/macos-permissions.sh`:** a new step, "AutoRaise: Accessibility".
+  It is checked, not left to you: AutoRaise logs "Accessibility permission is
+  not working" in `~/Library/Logs/AutoRaise.log` when it starts without the
+  grant, and the check looks for that line from the running process. Tests
+  updated.
+- **`scripts/update.sh`:** after an AutoRaise upgrade it restarts the service
+  and says to grant Accessibility again. macOS ties the grant to the binary,
+  and Homebrew builds a new one on every upgrade.
+- **`scripts/verify.sh`:** fails when AutoRaise isn't running, and when
+  `aerospace.toml` turns AeroSpace's own on beside it. The warnings about
+  AutoRaise as a leftover are gone.
+- Docs: README, CLAUDE.md, `doc/aerospace-macos.md`,
+  `doc/applying-the-setup.md`, `doc/tools.md`.
+
+### What the repo can't do
+- Grant Accessibility. A person does, and again after every AutoRaise
+  upgrade.
+
+---
+
 ## 2026-12-11: Caps Lock + a number switches workspace
 
 ### On other machines

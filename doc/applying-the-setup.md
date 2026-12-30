@@ -266,15 +266,17 @@ Finish with `scripts/verify.sh <the packages you applied>`.
 
 ### macOS desktop
 
-AeroSpace (tiling, and focus-follows-mouse), sketchybar (bar) and
-JankyBorders (`borders`) work together:
+AeroSpace (tiling), sketchybar (bar), JankyBorders (`borders`) and AutoRaise
+(focus follows mouse) work together:
 
 - AeroSpace starts at login (`start-at-login = true`) and launches sketchybar
-  and borders from `after-startup-command` in `aerospace.toml`.
+  and borders from `after-startup-command` in `aerospace.toml`. AutoRaise is
+  a launchd service of its own (`brew services`), and AeroSpace's own
+  `focus-follows-mouse` stays off beside it (`doc/aerospace-macos.md`).
 - The sketchybar workspace icons need the `font-sketchybar-app-font` cask, and
   the vendored `sketchybar/.config/sketchybar/plugins/icon_map.sh` must come
   from the same release. See `doc/status-bar-theming.md`.
-- **Human-only:** grant Accessibility to AeroSpace in System
+- **Human-only:** grant Accessibility to AeroSpace and AutoRaise in System
   Settings → Privacy & Security (`scripts/macos-permissions.sh` walks
   through it and the others). On a managed Mac this may need IT.
 
@@ -480,9 +482,10 @@ For the agent. This order overrides the order inside the CHANGELOG entries.
    `CHANGELOG.md` entry since 2026-10-05 ("the big one") is new.
 2. **Read all of those entries before doing any of them.** Later entries
    undo earlier ones: don't install or set up what a later entry removes
-   (AutoRaise, Alacritty on macOS, Docker Desktop), but do do the removal
-   steps. Every "re-run the installer" and "re-stow" is covered by the one
-   installer run in step 5.
+   (Alacritty on macOS, Docker Desktop), but do do the removal steps.
+   AutoRaise is the exception the other way: removed on 2026-10-12, back on
+   2026-12-30, so if it's still installed, leave it. Every "re-run the
+   installer" and "re-stow" is covered by the one installer run in step 5.
 3. **Before `git pull`, in this order:**
    - "Updating" steps 1 and 1b: save the git identity, repair what an old
      installer wrote into the repo.
@@ -492,7 +495,6 @@ For the agent. This order overrides the order inside the CHANGELOG entries.
      `brew list --cask | grep -i docker` gives Docker Desktop's cask name,
      `docker-desktop` or the older `docker`; none means it was installed by
      hand.
-   - AutoRaise running? `brew services stop dimentium/autoraise/autoraise`.
    - AeroSpace older than 0.21 (`aerospace --version`)? Save the window
      layout with `aerospace list-windows --all --format '%{window-id}
      %{workspace}' > ~/aerospace-layout.txt`. Then `brew update`, and
@@ -528,8 +530,8 @@ For the agent. This order overrides the order inside the CHANGELOG entries.
    MacBook is only as current as its last `update.sh`; the 2026-10-07 entry
    explains a Mac that's far behind.
 7. **The remaining "On other machines" steps**, oldest first: the removals
-   (`verify.sh` warns on AutoRaise's and Alacritty's leftovers; leave
-   Alacritty's own to step 9), reloads, manual steps.
+   (`verify.sh` warns on Alacritty's leftovers; leave Alacritty's own to
+   step 9), reloads, manual steps.
 8. **Ask Martin before:** desktop settings (`scripts/macos-defaults.sh`,
    `scripts/finder-defaults.sh`, `--with-desktop`), and anything else that
    deletes data.
