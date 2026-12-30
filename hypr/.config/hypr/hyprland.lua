@@ -247,6 +247,9 @@ for i = 1, 10 do
     hl.bind(key("SHIFT + " .. k), hl.dsp.window.move({ workspace = i }))
 end
 
+-- Jump to the first empty workspace (a new one, without picking a number)
+hl.bind(key("SHIFT + N"), hl.dsp.focus({ workspace = "empty" }))
+
 -- Special workspace (scratchpad)
 hl.bind(key("S"),         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(key("SHIFT + W"), hl.dsp.window.move({ workspace = "special:magic" }))

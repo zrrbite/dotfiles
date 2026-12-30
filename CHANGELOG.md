@@ -50,6 +50,9 @@ app settings outside stow, and manual installs.
   They now run `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'` (and
   `"on"`, as in the example that ships with Hyprland) and
   `hyprctl dispatch 'hl.dsp.exit()'`.
+- **`SUPER-SHIFT-N` goes to the first empty workspace**
+  (`hl.dsp.focus({ workspace = "empty" })`), so a new workspace needs no
+  number. `SUPER-N` stays preselect-right.
 - **Branch `hypr-lua` is superseded.** Its port (`52ee968`) was never run on
   Hyprland. This one was, and it takes that branch's other decisions: delete
   the `.conf`, and fix hypridle and wlogout.

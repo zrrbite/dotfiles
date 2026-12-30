@@ -61,6 +61,7 @@ carries across all three machines. Adding it displaced two bindings:
 |---|---|
 | `SUPER` + `1`–`0` | Switch to workspace 1–10 |
 | `SUPER-SHIFT` + `1`–`0` | Move window to workspace 1–10 (does **not** follow) |
+| `SUPER-SHIFT-N` | Go to the first empty workspace (a new one, no number to pick) |
 | `SUPER` + scroll | Next / previous workspace |
 | `SUPER-S` | Toggle the `magic` scratchpad |
 | `SUPER-SHIFT-W` | Move window to the `magic` scratchpad |
