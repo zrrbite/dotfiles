@@ -25,6 +25,17 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: `t` works in bash
+
+### On other machines
+- **All:** nothing. zsh already has `t`; this is for a Linux machine still on
+  bash. `scripts/setup-zsh-linux.sh` moves it to zsh.
+
+### What changed
+- **`bash` package:** `.bashrc` has a port of `t` (tmux session per folder).
+
+---
+
 ## 2026-12-30: Caps Lock is Control in Hyprland
 
 ### On other machines

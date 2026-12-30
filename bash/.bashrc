@@ -62,3 +62,20 @@ eval "$(zoxide init bash --cmd cd)"
 export PATH="$HOME/.cargo/bin:$PATH"
 # STM32CubeCLI (cube), where installed
 [ -d "$HOME/.local/stm32cube/bin" ] && export PATH="$HOME/.local/stm32cube/bin:$PATH"
+
+# t [name] -- tmux session named after the current folder (or "name"): create it,
+# or go back to it if it's running. Bash port of t() in zsh/.zshrc.
+t() {
+    command -v tmux >/dev/null 2>&1 || { echo "t: tmux is not installed" >&2; return 1; }
+    local name="${1:-${PWD##*/}}"
+    name="${name//[.:]/_}"
+    if [ -n "$TMUX" ]; then
+        tmux has-session -t "=$name" 2>/dev/null || tmux new-session -d -s "$name" -c "$PWD"
+        tmux switch-client -t "=$name"
+    else
+        tmux new-session -A -s "$name" -c "$PWD"
+    fi
+}
+# Tab-complete existing session names.
+_t() { mapfile -t COMPREPLY < <(compgen -W "$(tmux list-sessions -F '#S' 2>/dev/null)" -- "${COMP_WORDS[COMP_CWORD]}"); }
+complete -F _t t
