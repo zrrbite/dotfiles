@@ -25,6 +25,18 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: bash finds STM32CubeCLI
+
+### On other machines
+- **All:** nothing. The line only applies where `cube` is installed.
+- Its installer appends its own PATH line, with a hard-coded home path, to
+  `~/.bashrc` (this repo) and `~/.zprofile`. Drop the one in `~/.bashrc`.
+
+### What changed
+- **`bash` package:** `~/.local/stm32cube/bin` is on PATH if it exists.
+
+---
+
 ## 2026-12-30: foot colors moved to `[colors-dark]`
 
 ### On other machines

@@ -60,3 +60,5 @@ eval "$(zoxide init bash --cmd cd)"
 #export PATH="$HOME/.local/bin:$PATH"
 . "$HOME/.cargo/env"
 export PATH="$HOME/.cargo/bin:$PATH"
+# STM32CubeCLI (cube), where installed
+[ -d "$HOME/.local/stm32cube/bin" ] && export PATH="$HOME/.local/stm32cube/bin:$PATH"
