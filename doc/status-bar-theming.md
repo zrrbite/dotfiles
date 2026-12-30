@@ -40,8 +40,17 @@ app's icon from the same sketchybar-app-font as the workspace pills.
 Each workspace pill shows its number and an icon per app on it, drawn with
 [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font).
 Empty workspaces are hidden unless focused, and the highlight fades between
-workspaces instead of jumping. Waybar does neither yet — a deliberate macOS
-lead, not a contract change: the colours are the same.
+workspaces instead of jumping.
+
+Waybar shows the same thing, one icon per app, with Nerd Font glyphs instead of
+the app font: `window-rewrite` and `unique-icons` in `config.jsonc`. Rules match
+the window class, and for terminals also the title, so Claude, Copilot, btop,
+lazygit and nvim get their own icon when the title says so. Claude sets its
+title itself; btop and nvim don't, so they show the terminal icon unless started
+with one (`foot --title btop -e btop`, as the autostart does).
+Unknown apps get a generic one. Group alternatives, `class<(foot|footclient)>`:
+without the brackets the first one matches on its own and the `title<...>` part
+is ignored. `hyprctl clients` lists classes and titles.
 
 The bar itself is `#2e3440` at 90% opacity (`0xe62e3440` in sketchybar's ARGB
 notation) so the blur behind it reads, with a nord3 `#4c566a` border. It is

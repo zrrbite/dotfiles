@@ -37,7 +37,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(terminal, { workspace = "1" })
     hl.exec_cmd("firefox")
     hl.exec_cmd("discord")
-    hl.exec_cmd(terminal .. " -e btop", { workspace = "3" })
+    hl.exec_cmd(terminal .. " --title btop -e btop", { workspace = "3" }) -- titled for waybar's icon
 end)
 
 -------------------------------

@@ -20,7 +20,31 @@
         "tray"
     ],
     "hyprland/workspaces": {
-        "format": "{id}",
+        "format": "{id} {windows}",
+        // One icon per app on the workspace, like the Mac's sketchybar pills
+        "unique-icons": true,
+        "format-window-separator": " ",
+        "window-rewrite-default": "󰣆",
+        "window-rewrite": {
+            // Terminals: what runs in them, by window title
+            "title<.*[Cc]opilot.*>": "",
+            "class<(foot|footclient|Alacritty)> title<(✳|◐|◑|◒|◓|⠂|⠐) .*>": "󰚩",
+            "class<(foot|footclient|Alacritty)> title<[Cc]laude.*>": "󰚩",
+            "class<(foot|footclient|Alacritty)> title<btop.*>": "󰄪",
+            "class<(foot|footclient|Alacritty)> title<lazygit.*>": "󰊢",
+            "class<(foot|footclient|Alacritty)> title<n?vim.*>": "",
+            "class<(foot|footclient|Alacritty)>": "󰆍",
+            // Apps
+            "class<(google-chrome.*|chromium)>": "󰊯",
+            "class<firefox>": "󰈹",
+            "class<discord>": "󰙯",
+            "class<[Ss]lack>": "󰒱",
+            "class<[Cc]ode.*>": "󰨞",
+            "class<[Tt]hunar>": "󰉋",
+            "class<mpv>": "󰐌",
+            "class<org.pwmt.zathura.*>": "󰈦",
+            "class<.*pavucontrol.*>": "󰕾"
+        },
         "on-click": "activate",
         "sort-by-number": true
     },

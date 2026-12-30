@@ -25,6 +25,22 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: waybar shows app icons on the workspaces
+
+### On other machines
+- **Arch:** `./reload.sh` (it restarts waybar). Needs a waybar with
+  `unique-icons`; 0.16.0 has it.
+- **Mac, Windows, Debian/WSL/Raspbian:** nothing.
+
+### What changed
+- **`waybar` package:** each workspace shows its number and one icon per app on
+  it, like sketchybar on the Mac. Terminals get an icon for what runs in them
+  (Claude, Copilot, btop, lazygit, nvim) if the window title says so. btop and
+  nvim don't set one, so the autostarted btop in `hyprland.lua` now gets a title.
+- Docs: `doc/status-bar-theming.md`.
+
+---
+
 ## 2026-12-30: Hyprland's config is `hyprland.lua`
 
 ### On other machines
