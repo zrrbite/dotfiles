@@ -25,6 +25,18 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: Caps Lock is Control in Hyprland
+
+### On other machines
+- **Arch:** `git pull`; Hyprland reloads its config by itself.
+- **Others:** nothing.
+
+### What changed
+- **`hypr` package:** `ctrl:nocaps`, so Caps+A is the tmux prefix as on the Mac.
+  Unlike Karabiner there, a tap doesn't send Escape and Caps+1-9 does nothing.
+
+---
+
 ## 2026-12-30: bash finds STM32CubeCLI
 
 ### On other machines

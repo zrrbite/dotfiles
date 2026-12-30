@@ -154,7 +154,7 @@ hl.config({
         kb_layout  = "dk,us",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "grp:alt_shift_toggle,ctrl:nocaps",
         kb_rules   = "",
 
         follow_mouse = 1,
