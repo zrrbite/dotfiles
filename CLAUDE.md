@@ -191,7 +191,11 @@ and leaves the file to btop. There is no `btop/` directory; don't add it to a
 stow list.
 
 **Arch-only (native hardware with GPU):**
-- **hypr**: Hyprland compositor, hyprpaper, hyprlock, wallpapers
+- **hypr**: Hyprland compositor, hyprpaper, hyprlock, wallpapers. The config
+  is `hyprland.lua` (Hyprland 0.57 reads only Lua; there is no `hyprland.conf`).
+  `hyprctl dispatch` takes Lua there, so `hypridle.conf`, wlogout and any
+  script use `'hl.dsp.dpms({ action = "off" })'`, not `dpms off`. See
+  `doc/hyprland.md`
 - **foot**: Wayland terminal
 - **waybar**: Status bar
 - **rofi**: App launcher

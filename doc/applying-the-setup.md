@@ -107,10 +107,11 @@ re-run safe: by default it only installs what's missing.
   for Hyprland would go into the shared, tracked config under
   `hypr/.config/hypr/`, which changes every machine. Don't commit them;
   tell the human.
-- **Hyprland 0.57 drops `hyprland.conf`.** These dotfiles' Hyprland config
-  is still in that format; Arch ships 0.56 as of 2026-10-05. Until it's
-  migrated to `hyprland.lua` (see Martin's TODO), a 0.57 upgrade leaves
-  Hyprland unconfigured. Check `pacman -Q hyprland` and tell the human.
+- **The Hyprland config is Lua (`hyprland.lua`)**, since 2026-12-30.
+  Hyprland 0.57 no longer reads `hyprland.conf`, and Hyprland before 0.55
+  can't read Lua, so an old Hyprland starts unconfigured. Check
+  `pacman -Q hyprland`; below 0.55, upgrade it (`sudo pacman -Syu`) before
+  stowing `hypr`.
 - **Arch:** Hyprland starts on login on TTY1 (`zsh-linux/.zprofile`).
   There is no display manager, so after the installer: reboot, log in on TTY1.
 

@@ -25,6 +25,43 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: Hyprland's config is `hyprland.lua`
+
+### On other machines
+- **Arch, do first:** `pacman -Q hyprland`. The Lua config needs Hyprland
+  0.55 or later, and after this pull there is no `hyprland.conf` to fall
+  back on. Below 0.55, `sudo pacman -Syu` before `git pull`.
+- **Arch:** then `./reload.sh` (pulls, re-stows, `hyprctl reload`). Restart
+  hypridle, which reads its config only when it starts:
+  `pkill hypridle; hyprctl dispatch 'hl.dsp.exec_cmd("hypridle")'`, or log
+  out and back in. If `~/.config/hypr/hyprland.conf` is left as a dangling
+  link, delete it; 0.57 ignores it either way.
+- **Mac, Windows, Debian/WSL/Raspbian:** nothing.
+
+### What changed
+- **`hypr/.config/hypr/hyprland.lua` is the config.** It is the Lua port that
+  has been running on the Arch desktop under Hyprland 0.57.2, now committed.
+  Same 82 binds as the old file, the same four window rules, env, device and
+  autostart. `hyprland.conf` is deleted: 0.57 doesn't read it, and the copy in
+  the repo was stale (last fixed for 0.52 in `1a26921`).
+- **`hypridle.conf` and wlogout's Logout use the Lua dispatch form.** Under a
+  Lua config `hyprctl dispatch dpms off` and `hyprctl dispatch exit` fail, so
+  the display never turned off after 10 idle minutes, and Logout did nothing.
+  They now run `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'` (and
+  `"on"`, as in the example that ships with Hyprland) and
+  `hyprctl dispatch 'hl.dsp.exit()'`.
+- **Branch `hypr-lua` is superseded.** Its port (`52ee968`) was never run on
+  Hyprland. This one was, and it takes that branch's other decisions: delete
+  the `.conf`, and fix hypridle and wlogout.
+- Docs: CLAUDE.md, `doc/hyprland.md` (Lua throughout; the 3-finger swipe row
+  is gone, since no gesture is configured), `doc/tools.md`,
+  `doc/applying-the-setup.md`.
+
+### What the repo can't do
+- Upgrade Hyprland, or restart hypridle in a running session.
+
+---
+
 ## 2026-12-30: AutoRaise is back for focus-follows-mouse
 
 ### On other machines

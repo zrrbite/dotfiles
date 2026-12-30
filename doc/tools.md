@@ -108,7 +108,7 @@ re-check it.
 | OrbStack, docker | 2.2.4, docker 29.8.2 | `docker exec` runs with umask 0000 here (`scripts/test-in-docker.sh` sets 022). `scripts/test-in-docker.sh debian:12` is the end-to-end check |
 | CMake, Ninja, ccache | 4.4.4, 1.13.2, 4.14.1 | The presets are format version 3 (CMake 3.21+) |
 | FUSE-T, its sshfs | casks 1.2.9, 1.0.2 | `scripts/test-remote.sh` against the test host (`doc/remote-machine.md`) |
-| Hyprland (Arch) | 0.56 | **0.57 stops reading `hyprland.conf`**: the Lua port waits on branch `hypr-lua` |
+| Hyprland (Arch) | 0.57.2 | Config is `hyprland.lua`; 0.57 stops reading `hyprland.conf`, and the Lua config needs 0.55+. `hyprctl dispatch` takes Lua (`'hl.dsp.exit()'`) |
 
 ### Upgrading a Mac
 
