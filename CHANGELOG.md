@@ -25,27 +25,6 @@ app settings outside stow, and manual installs.
 
 ---
 
-## 2026-12-29: sketchybar shows the proofing box's temperature
-
-### On other machines
-- **Mac:** `git pull`, then `sketchybar --reload`. The item stays hidden on a
-  Mac without the thermometer's launchd agent
-  (`~/Library/LaunchAgents/local.proofing-box.server.plist`).
-- **Linux, Windows:** nothing; sketchybar is macOS only.
-
-### What changed
-- **`sketchybar` package:** a `proofing_box` item, left of cpu. Its plugin asks
-  the app server on port 8081 every 10 seconds. Orange in the range the server
-  gives, blue below it, red above it or on a sensor fault, and grey `--` when
-  the last reading is over a minute old or the server is down. A click opens
-  the monitor's page on port 8790.
-
-### What the repo can't do
-- The server, the monitor and their launchd agents belong to the
-  `shimmer-proofing` repo, not this one.
-
----
-
 ## 2026-12-30: AutoRaise is back for focus-follows-mouse
 
 ### On other machines
@@ -103,6 +82,27 @@ app settings outside stow, and manual installs.
 ### What the repo can't do
 - Grant Accessibility. A person does, and again after every AutoRaise
   upgrade.
+
+---
+
+## 2026-12-29: sketchybar shows the proofing box's temperature
+
+### On other machines
+- **Mac:** `git pull`, then `sketchybar --reload`. The item stays hidden on a
+  Mac without the thermometer's launchd agent
+  (`~/Library/LaunchAgents/local.proofing-box.server.plist`).
+- **Linux, Windows:** nothing; sketchybar is macOS only.
+
+### What changed
+- **`sketchybar` package:** a `proofing_box` item, left of cpu. Its plugin asks
+  the app server on port 8081 every 10 seconds. Orange in the range the server
+  gives, blue below it, red above it or on a sensor fault, and grey `--` when
+  the last reading is over a minute old or the server is down. A click opens
+  the monitor's page on port 8790.
+
+### What the repo can't do
+- The server, the monitor and their launchd agents belong to the
+  `shimmer-proofing` repo, not this one.
 
 ---
 
