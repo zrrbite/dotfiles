@@ -47,6 +47,8 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.termguicolors = true
+vim.opt.title = true  -- "nvim <file>"; waybar picks its icon by this title
+vim.opt.titlestring = "nvim %t"
 
 -- Enable project-local configuration files
 vim.opt.exrc = true

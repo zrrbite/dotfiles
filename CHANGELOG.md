@@ -25,6 +25,19 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: nvim sets the terminal title
+
+### On other machines
+- **All:** `git pull`, then restart nvim.
+
+### What changed
+- **`nvim` package:** `title` is on, with `titlestring = "nvim %t"`, so the
+  terminal's title is "nvim" and the file name while nvim runs. Waybar shows the
+  nvim icon by it.
+- Docs: `doc/status-bar-theming.md`.
+
+---
+
 ## 2026-12-30: waybar shows app icons on the workspaces
 
 ### On other machines
@@ -35,8 +48,8 @@ app settings outside stow, and manual installs.
 ### What changed
 - **`waybar` package:** each workspace shows its number and one icon per app on
   it, like sketchybar on the Mac. Terminals get an icon for what runs in them
-  (Claude, Copilot, btop, lazygit, nvim) if the window title says so. btop and
-  nvim don't set one, so the autostarted btop in `hyprland.lua` now gets a title.
+  (Claude, Copilot, btop, lazygit, nvim) if the window title says so. btop
+  doesn't set one, so the autostarted btop in `hyprland.lua` now gets a title.
 - Docs: `doc/status-bar-theming.md`.
 
 ---

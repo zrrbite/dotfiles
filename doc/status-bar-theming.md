@@ -46,8 +46,9 @@ Waybar shows the same thing, one icon per app, with Nerd Font glyphs instead of
 the app font: `window-rewrite` and `unique-icons` in `config.jsonc`. Rules match
 the window class, and for terminals also the title, so Claude, Copilot, btop,
 lazygit and nvim get their own icon when the title says so. Claude sets its
-title itself; btop and nvim don't, so they show the terminal icon unless started
-with one (`foot --title btop -e btop`, as the autostart does).
+title itself, and nvim does through `titlestring` in `init.lua`. btop doesn't, so
+it shows the terminal icon unless started with a title
+(`foot --title btop -e btop`, as the autostart does).
 Unknown apps get a generic one. Group alternatives, `class<(foot|footclient)>`:
 without the brackets the first one matches on its own and the `title<...>` part
 is ignored. `hyprctl clients` lists classes and titles.
