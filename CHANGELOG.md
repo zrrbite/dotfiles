@@ -25,6 +25,21 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: tmux passes the active pane's title to the terminal
+
+### On other machines
+- **Mac, Arch, Debian/WSL/Raspbian:** `git pull`, then `prefix r` in a running
+  tmux.
+- **Windows:** nothing.
+
+### What changed
+- **`tmux` package:** `set-titles` is on, so the terminal window's title is the
+  active pane's, and waybar's workspace icon works inside tmux. btop and lazygit
+  set no title, so tmux uses their name.
+- Docs: `doc/status-bar-theming.md`.
+
+---
+
 ## 2026-12-30: nvim sets the terminal title
 
 ### On other machines

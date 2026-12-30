@@ -48,7 +48,8 @@ the window class, and for terminals also the title, so Claude, Copilot, btop,
 lazygit and nvim get their own icon when the title says so. Claude sets its
 title itself, and nvim does through `titlestring` in `init.lua`. btop doesn't, so
 it shows the terminal icon unless started with a title
-(`foot --title btop -e btop`, as the autostart does).
+(`foot --title btop -e btop`, as the autostart does). In tmux the icon follows
+the active pane: `.tmux.conf` passes its title on, and btop's name for btop.
 Unknown apps get a generic one. Group alternatives, `class<(foot|footclient)>`:
 without the brackets the first one matches on its own and the `title<...>` part
 is ignored. `hyprctl clients` lists classes and titles.
