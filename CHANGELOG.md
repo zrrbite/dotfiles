@@ -25,6 +25,19 @@ app settings outside stow, and manual installs.
 
 ---
 
+## 2026-12-30: foot colors moved to `[colors-dark]`
+
+### On other machines
+- **Arch:** upgrade foot, `git pull`, then open a new foot window. Check with
+  `foot --check-config`; a foot too old to know `[colors-dark]` rejects it.
+- **Others:** nothing, unless they use foot.
+
+### What changed
+- **`foot` package:** foot 1.29 rejects the `[colors]` section, so windows came
+  up black instead of Nord. The colors are unchanged.
+
+---
+
 ## 2026-12-30: tmux passes the active pane's title to the terminal
 
 ### On other machines
